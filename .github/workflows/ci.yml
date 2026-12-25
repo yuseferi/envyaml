@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Linter
@@ -25,15 +25,17 @@ jobs:
       runs-on: ubuntu-latest
       steps:
           - name: Checkout repository
-            uses: actions/checkout@v3
+            uses: actions/checkout@v7
             with:
               fetch-depth: 0
           - name: Set up Go
-            uses: actions/setup-go@v4
+            uses: actions/setup-go@v7
+            with:
+              go-version-file: go.mod
           - name: Run tests
             run: go mod download; go test -cover -coverprofile=./unit-cover.txt -race ./...
           - name: Upload coverage reports to Codecov
-            uses: codecov/codecov-action@v3
+            uses: codecov/codecov-action@v7
             env:
                 CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
             with:
