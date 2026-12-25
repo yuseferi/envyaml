@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Linter
-        uses: golangci/golangci-lint-action@v9.2.0
+        uses: golangci/golangci-lint-action@v10.0.0
   tests:
       name: Tests
       needs: lint
